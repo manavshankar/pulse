@@ -1,20 +1,21 @@
 datasource db {
   provider     = "mysql"
-  url          = env("DATABASE_URL")
   relationMode = "prisma"
 }
 
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["fullTextSearch", "fullTextIndex"]
+  provider = "prisma-client"
+  output = "./generated"
+  // previewFeatures = ["fullTextSearch", "fullTextIndex"]
 }
 
 model User {
   id             String  @id @default(uuid())
   username       String  @unique
-  imageUrl       String  @db.Text
+  imageUrl       String  
   externalUserId String  @unique
-  bio            String? @db.Text
+  bio            String?
+  name           String  
 
   following  Follow[] @relation("Following")
   followedBy Follow[] @relation("FollowedBy")
@@ -30,12 +31,12 @@ model User {
 
 model Stream {
   id           String  @id @default(uuid())
-  name         String  @db.Text
-  thumbnailUrl String? @db.Text
+  name         String  
+  thumbnailUrl String?
 
   ingressId String? @unique
-  serverUrl String? @db.Text
-  streamKey String? @db.Text
+  serverUrl String?
+  streamKey String?
 
   isLive              Boolean @default(false)
   isChatEnabled       Boolean @default(true)
@@ -50,7 +51,6 @@ model Stream {
 
   @@index([userId])
   @@index([ingressId])
-  @@fulltext([name])
 }
 
 model Follow {

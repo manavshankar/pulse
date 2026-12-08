@@ -54,11 +54,21 @@ export async function POST(req: Request) {
   const eventType = evt.type
 
   if (eventType === "user.created") {
+    console.log(payload);
+
+    const { id, username, image_url, first_name, last_name } = evt.data;
+
+    if (!username) {
+      console.error("user.created without username, enable usernames in Clerk");
+      return new Response("Username missing", { status: 400 });
+    }
+
     await db.user.create({
       data: {
-        externalUserId: payload.data.id,
-        username: payload.data.username,
-        imageUrl: payload.data.image_url,
+        externalUserId: id,
+        username: username,
+        imageUrl:image_url,
+        name: [first_name, last_name].filter(Boolean).join(" ") || username,
         stream: {
           create: {
             name: `${payload.data.username}'s stream`,

@@ -14,7 +14,7 @@ export const getRecommended = async () => {
   let users = [];
 
   if (userId) {
-    users = await db.user.findMany({
+    users = await db.user?.findMany({
       where: {
         AND: [
           {
