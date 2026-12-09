@@ -38,7 +38,24 @@ export const resetIngresses = async (hostId: string) => {
       await ingressClient.deleteIngress(ingress.ingressId);
     }
   }
+
+  // const res = await deleteAllIngresses();
 };
+
+// In CASE INGRESS LIMIT EXCEEDS
+
+// export const deleteAllIngresses = async () => {
+//   const all = await ingressClient.listIngress({}); // no roomName filter
+//   console.log(`[livekit] found ${all.length} ingresses`);
+
+//   for (const ingress of all) {
+//     if (ingress.ingressId) {
+//       console.log("[livekit] deleting", ingress.ingressId, ingress.roomName);
+//       await ingressClient.deleteIngress(ingress.ingressId);
+//     }
+//   }
+// };
+
 
 export const createIngress = async (ingressType: IngressInput) => {
   const self = await getSelf();
