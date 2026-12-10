@@ -10,6 +10,7 @@ const avatarSizes = cva("", {
   variants: {
     size: {
       default: "h-8 w-8",
+      md: "h-10 w-10",
       lg: "h-14 w-14",
     },
   },
@@ -37,7 +38,7 @@ export function UserAvatar({
   const canShowBadge = showBadge && isLive;
 
   return (
-    <div className="relative">
+    <div className="flex items-center justify-center">
       <Avatar
         className={cn(
           isLive && "ring-2 ring-rose-500 border border-background",
@@ -50,11 +51,6 @@ export function UserAvatar({
           {username[username.length - 1]}
         </AvatarFallback>
       </Avatar>
-      {canShowBadge && (
-        <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2">
-          <LiveBadge />
-        </div>
-      )}
     </div>
   );
 }

@@ -67,7 +67,7 @@ export function InfoModal({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="link" size="sm" className="ml-auto">
+        <Button variant="outline" type="button" className="ml-auto">
           Edit
         </Button>
       </DialogTrigger>
@@ -135,7 +135,7 @@ export function InfoModal({
                 Cancel
               </Button>
             </DialogClose>
-            <Button disabled={isPending} variant="primary" type="submit">
+            <Button disabled={isPending} variant="default" type="submit">
               Save
             </Button>
           </div>

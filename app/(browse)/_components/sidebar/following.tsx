@@ -22,18 +22,17 @@ export function Following({
 
   return (
     <div>
-      {!collapsed && (
-        <div className="pl-6 mb-4">
-          <p className="text-sm text-muted-foreground">Following</p>
-        </div>
-      )}
-      <ul className="space-y-2 px-2">
+      <div className="mb-4">
+        <p className="font-display text-base font-semibold">Following</p>
+      </div>
+      <ul className="flex flex-row lg:flex-col space-y-2">
         {data.map((follow) => (
           <UserItem
             key={follow.following.id}
             username={follow.following.username}
             imageUrl={follow.following.imageUrl}
             isLive={follow.following.stream?.isLive}
+            name={follow.following.name}
           />
         ))}
       </ul>

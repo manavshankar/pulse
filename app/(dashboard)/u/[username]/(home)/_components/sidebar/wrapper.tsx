@@ -11,8 +11,7 @@ export function Wrapper({ children }: { children: React.ReactNode }) {
   return (
     <aside
       className={cn(
-        "z-50 fixed left-0 flex flex-col w-[70px] lg:w-60 h-full bg-background border-r border-[#2D2E34]",
-        collapsed && "lg:w-[70px]"
+        "flex flex-col w-full lg:w-60 lg:min-h-full z-20"
       )}
     >
       {children}

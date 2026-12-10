@@ -7,7 +7,7 @@ import { Navigation } from "./navigation";
 export function Sidebar() {
   return (
     <Wrapper>
-      <Toggle />
+      {/* <Toggle /> */}
       <Navigation />
     </Wrapper>
   );

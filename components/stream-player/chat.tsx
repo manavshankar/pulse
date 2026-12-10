@@ -67,7 +67,7 @@ export function Chat({
   };
 
   return (
-    <div className="flex flex-col bg-background border-l border-b pt-0 h-[calc(100vh-80px)]">
+    <div className=" flex min-h-[560px] flex-col overflow-hidden rounded-lg border border-border bg-surface xl:sticky xl:h-[calc(100vh-7rem)] xl:min-h-[590px] xl:max-h-[850px] xl:mx-4">
       <ChatHeader />
       {variant === ChatVariant.CHAT && (
         <>

@@ -25,7 +25,7 @@ export function ChatList({
   }
 
   return (
-    <div className="flex flex-1 flex-col-reverse overflow-y-auto p-3 h-full">
+    <div className="flex flex-1 flex-col-reverse overflow-y-auto gap-2 p-3 h-full">
       {messages.map((message) => (
         <ChatMessage key={message.timestamp} data={message} />
       ))}

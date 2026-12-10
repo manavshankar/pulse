@@ -64,7 +64,7 @@ export function Actions({
     const [isPending, startTransition] = useTransition();
     return(
         <>
-            <Button variant="primary" disabled={isPending} onClick={onClick}>
+            <Button variant="ghost" disabled={isPending} onClick={onClick}>
                 {isFollowing ? "Unfollow" : "Follow"}
             </Button>
             <Button onClick={handleBlock} disabled={isPending}>

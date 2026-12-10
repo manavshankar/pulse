@@ -38,7 +38,7 @@ export function Video({
     content = <LiveVideo participant={participant} />;
   }
 
-  return <div className="aspect-video border-b group relative">{content}</div>;
+  return <div className="aspect-video border-2 rounded-2xl group relative">{content}</div>;
 }
 
 export function VideoSkeleton() {

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import { ChatInfo } from "./chat-info";
+import { Send } from "lucide-react";
 
 export function ChatForm({
   value,
@@ -56,26 +57,26 @@ export function ChatForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col items-center gap-y-4 p-3"
+      className="flex flex-col border-t border-border p-3"
     >
-      <div className="w-full">
-        <ChatInfo isDelayed={isDelayed} isFollowersOnly={isFollowersOnly} />
+      <ChatInfo isDelayed={isDelayed} isFollowersOnly={isFollowersOnly} />
+      <div className="flex gap-2">
         <Input
+          id="chat-message"
           onChange={(e) => onChange(e.target.value)}
           value={value}
           disabled={isDisabled}
           placeholder="Send a message"
           className={cn(
-            "border-white/10",
+            "h-10 min-w-0 rounded-lg border-border bg-background",
             (isFollowersOnly || isDelayed) && "rounded-t-none border-t-0"
           )}
         />
-      </div>
-      <div className="ml-auto">
-        <Button type="submit" variant="primary" size="sm" disabled={isDisabled}>
-          Chat
+        <Button type="submit" size="icon" aria-label="Send message" className="size-10 shrink-0 rounded-lg" disabled={isDisabled}>
+          <Send className="size-4" aria-hidden="true" />
         </Button>
       </div>
+      <p className="mt-2 px-1 text-[11px] text-muted-foreground">Be kind. Keep it fun.</p>
     </form>
   );
 }

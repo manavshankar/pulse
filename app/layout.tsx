@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Space_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
+import { Toaster } from "sonner";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
-import { Toaster } from "sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -24,14 +34,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ClerkProvider appearance={{baseTheme: dark}}>
-      <html lang="en" suppressHydrationWarning>
-        <body className={inter.className}>
-          <ThemeProvider
-            attribute="class"
-            forcedTheme="dark"
-          >
-            <Toaster theme="light"/>
+    <ClerkProvider appearance={{ baseTheme: dark }}>
+      <html
+        lang="en"
+        suppressHydrationWarning
+        className={`${dmSans.variable} ${spaceGrotesk.variable}`}
+      >
+        <body>
+          <ThemeProvider attribute="class" forcedTheme="dark">
+            <Toaster theme="dark" />
             {children}
           </ThemeProvider>
         </body>

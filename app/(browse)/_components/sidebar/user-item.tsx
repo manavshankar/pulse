@@ -15,10 +15,12 @@ export function UserItem({
   username,
   imageUrl,
   isLive,
+  name,
 }: {
   username: string;
   imageUrl: string;
   isLive?: boolean;
+  name : string;
 }) {
   const pathname = usePathname();
 
@@ -28,28 +30,44 @@ export function UserItem({
   const isActive = pathname === href;
 
   return (
-    <Button
-      asChild
-      variant="ghost"
-      className={cn(
-        "w-full h-12",
-        collapsed ? "justify-center" : "justify-start",
-        isActive && "bg-accent"
-      )}
+    <a
+      href={href}
+      className="group flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-surface"
     >
-      <Link href={href}>
-        <div
-          className={cn(
-            "flex items-center w-full gap-x-4",
-            collapsed && "justify-center"
-          )}
-        >
-          <UserAvatar imageUrl={imageUrl} username={username} isLive={isLive} />
-          {!collapsed && <p className="truncate">{username}</p>}
-          {!collapsed && isLive && <LiveBadge className="ml-auto" />}
-        </div>
-      </Link>
-    </Button>
+      <div className="relative size-12 shrink-0 overflow-hidden rounded-md">
+        <img src={imageUrl} alt="" className="size-full object-cover" />
+        {isLive && <span className="absolute bottom-1 left-1 rounded bg-live px-1.5 py-0.5 text-[9px] font-bold text-live-foreground">LIVE</span>}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold group-hover:text-primary capitalize">{name}</p>
+        {/* <p className="truncate text-xs text-muted-foreground">{stream.title}</p> */}
+        {/* <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="size-1.5 rounded-full bg-live" /> {stream.viewers} watching
+        </p> */}
+      </div>
+    </a>
+    // <Button
+    //   asChild
+    //   variant="ghost"
+    //   className={cn(
+    //     "w-full h-12",
+    //     collapsed ? "justify-center" : "justify-start",
+    //     isActive && "bg-accent"
+    //   )}
+    // >
+    //   <Link href={href}>
+    //     <div
+    //       className={cn(
+    //         "flex items-center w-full gap-x-4",
+    //         collapsed && "justify-center"
+    //       )}
+    //     >
+    //       <UserAvatar imageUrl={imageUrl} username={username} isLive={isLive} />
+    //       {!collapsed && <p className="truncate">{username}</p>}
+    //       {!collapsed && isLive && <LiveBadge className="ml-auto" />}
+    //     </div>
+    //   </Link>
+    // </Button>
   );
 }
 

@@ -6,16 +6,17 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import { ChatToggle } from "./chat-toggle";
 import { VariantToggle } from "./variant-toggle";
+import { MessageCircle } from "lucide-react";
 
 export function ChatHeader() {
   return (
     <div className="relative p-3 border-b">
-      <div className="absolute left-2 top-2 hidden lg:block">
+      {/* <div className="absolute left-2 top-2 hidden lg:block">
         <ChatToggle />
-      </div>
-      <p className="font-semibold text-primary text-center">Stream Chat</p>
-      <div className="absolute right-2 top-2">
-        <VariantToggle />
+      </div> */}
+      <div className="flex items-center gap-2">
+        <MessageCircle className="size-4 text-primary" aria-hidden="true" />
+        <h2 className="font-display font-semibold">Live chat</h2>
       </div>
     </div>
   );

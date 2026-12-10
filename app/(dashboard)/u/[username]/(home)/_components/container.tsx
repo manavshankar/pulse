@@ -22,7 +22,7 @@ export function Container({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={cn("flex-1", collapsed ? "ml-[70px]" : "ml-[70px] lg:ml-60")}
+      className="flex-1"
     >
       {children}
     </div>

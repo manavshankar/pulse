@@ -18,18 +18,17 @@ export function Recommended({
 
   return (
     <div>
-      {showLabel && (
-        <div className="pl-6 mb-4">
-          <p className="text-xs text-muted-foreground">Recommended</p>
-        </div>
-      )}
-      <ul className="space-y-2 px-2">
-        {data.map((user) => (
+      <div className="mb-4">
+        <p className="font-display text-base font-semibold">Reccommended</p>
+      </div>
+      <ul className="flex flex-row lg:flex-col pace-y-2">
+        {data && data.map((user) => (
           <UserItem
             key={user.id}
             imageUrl={user.imageUrl}
             username={user.username}
             isLive={user.stream?.isLive}
+            name={user.name}
           />
         ))}
       </ul>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Poppins } from "next/font/google";
 
 import { cn } from "@/lib/utils";
+import { Activity } from "lucide-react";
 
 const font = Poppins({
   subsets: ["latin"],
@@ -11,16 +12,11 @@ const font = Poppins({
 
 export function Logo() {
   return (
-    <Link href="/">
-      <div className="flex items-center gap-x-4 hover:opacity-75 transition">
-        <div className="bg-white rounded-full p-1 mr-12 shrink-0 lg:mr-0 lg:shrink">
-          <Image src="/record-button.png" alt="GameHub" height="32" width="32" />
-        </div>
-        <div className={cn(font.className, "hidden lg:block")}>
-          <p className="text-lg font-semibold">Streamer</p>
-          <p className="text-xs text-muted-foreground">Let&apos;s Stream</p>
-        </div>
-      </div>
+    <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Pulse home">
+      <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+        <Activity className="size-5" aria-hidden="true" />
+      </span>
+      <span className="font-display text-xl font-bold">Pulse</span>
     </Link>
   );
 }

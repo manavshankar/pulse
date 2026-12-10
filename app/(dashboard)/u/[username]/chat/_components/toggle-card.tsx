@@ -13,10 +13,12 @@ export function ToggleCard({
   field,
   label,
   value = false,
+  description,
 }: {
   field: FieldTypes;
   label: string;
   value: boolean;
+  description: string;
 }) {
   const [isPending, startTransition] = useTransition();
 
@@ -31,18 +33,19 @@ export function ToggleCard({
   };
 
   return (
-    <div className="rounded-xl bg-muted p-6">
-      <div className="flex items-center justify-between">
-        <p className="font-semibold shrink-0">{label}</p>
-        <div className="space-y-2">
-          <Switch
-            disabled={isPending}
-            onCheckedChange={onChange}
-            checked={value}
-          >
-            {value ? "On" : "Off"}
-          </Switch>
-        </div>
+    <div className="flex items-center justify-between gap-5 py-4 first:pt-0 last:pb-0">
+      <div>
+        <p className="text-sm font-medium">{label}</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">{description}</p>
+      </div>
+      <div className="space-y-2">
+        <Switch
+          disabled={isPending}
+          onCheckedChange={onChange}
+          checked={value}
+        >
+          {value ? "On" : "Off"}
+        </Switch>
       </div>
     </div>
   );

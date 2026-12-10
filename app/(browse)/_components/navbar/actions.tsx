@@ -10,23 +10,31 @@ export async function Actions() {
   const user = await  currentUser()
 
   return (
+    // <div className="ml-auto flex items-center gap-2">
+    //   <Button asChild variant="ghost" className="gap-2 rounded-lg px-3">
+    //     <Link to="/dashboard">
+    //       <CircleUserRound className="size-4" aria-hidden="true" />
+    //       <span className="hidden sm:inline">Dashboard</span>
+    //     </Link>
+    //   </Button>
+    //   <Avatar className="size-9 border border-border">
+    //     <AvatarFallback className="bg-surface-raised text-xs font-semibold text-foreground">KA</AvatarFallback>
+    //   </Avatar>
+    // </div>
     <div className="flex items-center justify-end gap-x-2 ml-4 lg:ml-0">
       {!user && (
         <SignInButton>
-          <Button variant="primary">Login</Button>
+          <Button variant="ghost">Login</Button>
         </SignInButton>
       )}
       {!!user && (
         <div className="flex items-center gap-x-4">
           <Button
-            size="sm"
-            variant="ghost"
-            className="text-muted-foreground hover:text-primary"
-            asChild
+            asChild variant="ghost" className="gap-2 rounded-lg px-3"
           >
             <Link href={`/u/${user.username}`}>
-              <Clapperboard className="h-5 w-5 lg:mr-2" />
-              <span className="hidden lg:block">Dashboard</span>
+              <Clapperboard className="size-4" aria-hidden="true"/>
+              <span className="hidden sm:inline">Dashboard</span>
             </Link>
           </Button>
           <UserButton afterSignOutUrl="/" />

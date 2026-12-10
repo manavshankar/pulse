@@ -16,19 +16,20 @@ export default async function CreatorLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { username: string };
+  params: Promise<{ username: string }>;
 }) {
-  const self = await getSelfByUsername(params.username);
+  const { username } = await params;
+  const self = await getSelfByUsername(username);
 
   if (!self) redirect("/");
 
   return (
     <>
       <Navbar />
-      <div className="flex h-full pt-20">
+      <div className="flex flex-col gap-2 lg:flex-row max-w-[1680px] lg:mt-4 mt-2 lg:mx-auto mx-2">
         <Sidebar />
         <Container>{children}</Container>
       </div>
     </>
-  );
+  ); 
 }

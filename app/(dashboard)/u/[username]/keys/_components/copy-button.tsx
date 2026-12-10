@@ -22,12 +22,14 @@ export function CopyButton({ value }: { value?: string }) {
 
   return (
     <Button
+      type="button"
       onClick={onCopy}
-      disabled={!value || isCopied}
-      variant="ghost"
-      size="sm"
+      // disabled={!value || isCopied}
+      variant="outline"
+      size="icon"
+      className="size-11 shrink-0 rounded-lg"
     >
-      <Icon className="h-4 w-4" />
+      <Icon aria-hidden="true" className="h-4 w-4" />
     </Button>
   );
 }

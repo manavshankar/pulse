@@ -59,7 +59,7 @@ export function BioModal({ initialValue }: { initialValue: string | null }) {
                 Cancel
               </Button>
             </DialogClose>
-            <Button disabled={isPending} type="submit" variant="primary">
+            <Button disabled={isPending} type="submit" variant="default">
               Save
             </Button>
           </div>

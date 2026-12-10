@@ -48,7 +48,7 @@ export function ConnectModal() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="primary">Generate connection</Button>
+        <Button variant="default">Generate connection</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -77,9 +77,9 @@ export function ConnectModal() {
         </Alert>
         <div className="flex justify-between">
           <DialogClose ref={closeRef} asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="destructive">Cancel</Button>
           </DialogClose>
-          <Button disabled={isPending} onClick={onSubmit} variant="primary">
+          <Button disabled={isPending} onClick={onSubmit} variant="default">
             Generate
           </Button>
         </div>
