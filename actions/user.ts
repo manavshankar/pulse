@@ -1,6 +1,6 @@
 "use server";
 
-import { User } from "@prisma/client";
+import type { User } from "@/prisma/generated/client";
 import { revalidatePath } from "next/cache";
 
 import { getSelf } from "@/lib/auth-service";

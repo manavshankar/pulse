@@ -1,6 +1,6 @@
 "use server";
 
-import { Stream } from "@prisma/client";
+import type { Stream } from "@/prisma/generated/client";
 import { revalidatePath } from "next/cache";
 
 import { db } from "@/lib/db";

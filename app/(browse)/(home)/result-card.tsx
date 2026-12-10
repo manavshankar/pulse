@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { User } from "@prisma/client";
+import type { User } from "@/prisma/generated/client";
 
 import { Thumbnail, ThumbnailSkeleton } from "@/components/thumbnail";
 import { UserAvatar, UserAvatarSkeleton } from "@/components/user-avatar";

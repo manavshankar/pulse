@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Follow, User } from "@prisma/client";
+import type { Follow, User } from "@/prisma/generated/client";
 
 import { useSidebar } from "@/store/use-sidebar";
 
